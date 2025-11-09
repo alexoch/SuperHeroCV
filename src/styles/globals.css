@@ -1,0 +1,483 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  /* Sea of Stars - Deep Cosmic Colors */
+  --background: #0a0e27;
+  --foreground: #e0e6ff;
+  --card: #2a2a5e;
+  --card-foreground: #e0e6ff;
+  --popover: #1a1a3e;
+  --popover-foreground: #e0e6ff;
+  --primary: #ffd700;
+  --primary-foreground: #0a0e27;
+  --secondary: #00d4ff;
+  --secondary-foreground: #0a0e27;
+  --muted: #6b5b95;
+  --muted-foreground: #a0aacc;
+  --accent: #6b9aff;
+  --accent-foreground: #0a0e27;
+  --destructive: #ff006e;
+  --destructive-foreground: #e0e6ff;
+  --border: #6b9aff;
+  --input: #1a1a3e;
+  --input-background: #1a1a3e;
+  --switch-background: #6b9aff;
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+  --ring: #00d4ff;
+  --chart-1: #00d4ff;
+  --chart-2: #ffd700;
+  --chart-3: #6b9aff;
+  --chart-4: #ff006e;
+  --chart-5: #00d4ff;
+  --radius: 0.875rem;
+  --sidebar: #1a1a3e;
+  --sidebar-foreground: #e0e6ff;
+  --sidebar-primary: #ffd700;
+  --sidebar-primary-foreground: #0a0e27;
+  --sidebar-accent: #00d4ff;
+  --sidebar-accent-foreground: #0a0e27;
+  --sidebar-border: #6b9aff;
+  --sidebar-ring: #00d4ff;
+  /* Glow Effects */
+  --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.5);
+  --glow-gold: 0 0 20px rgba(255, 215, 0, 0.5);
+  --glow-magenta: 0 0 20px rgba(255, 0, 110, 0.5);
+  --glow-intense: 0 0 30px rgba(0, 212, 255, 0.8);
+}
+
+.dark {
+  /* Sea of Stars - Dark theme (same as light since it's already dark) */
+  --background: #0a0e27;
+  --foreground: #e0e6ff;
+  --card: #2a2a5e;
+  --card-foreground: #e0e6ff;
+  --popover: #1a1a3e;
+  --popover-foreground: #e0e6ff;
+  --primary: #ffd700;
+  --primary-foreground: #0a0e27;
+  --secondary: #00d4ff;
+  --secondary-foreground: #0a0e27;
+  --muted: #6b5b95;
+  --muted-foreground: #a0aacc;
+  --accent: #6b9aff;
+  --accent-foreground: #0a0e27;
+  --destructive: #ff006e;
+  --destructive-foreground: #e0e6ff;
+  --border: #6b9aff;
+  --input: #1a1a3e;
+  --ring: #00d4ff;
+  --font-weight-medium: 600;
+  --font-weight-normal: 400;
+  --chart-1: #00d4ff;
+  --chart-2: #ffd700;
+  --chart-3: #6b9aff;
+  --chart-4: #ff006e;
+  --chart-5: #00d4ff;
+  --sidebar: #1a1a3e;
+  --sidebar-foreground: #e0e6ff;
+  --sidebar-primary: #ffd700;
+  --sidebar-primary-foreground: #0a0e27;
+  --sidebar-accent: #00d4ff;
+  --sidebar-accent-foreground: #0a0e27;
+  --sidebar-border: #6b9aff;
+  --sidebar-ring: #00d4ff;
+  --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.5);
+  --glow-gold: 0 0 20px rgba(255, 215, 0, 0.5);
+  --glow-magenta: 0 0 20px rgba(255, 0, 110, 0.5);
+  --glow-intense: 0 0 30px rgba(0, 212, 255, 0.8);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply text-foreground;
+    position: relative !important;
+    background-image: url('/bg-superhero.png') !important;
+    background-attachment: fixed !important;
+    background-size: cover !important;
+    background-position: center bottom !important;
+    background-repeat: no-repeat !important;
+    background-color: rgba(0, 0, 0, 0.4) !important;
+  }
+  .sea-bg {
+  background-image: url('/bg-superhero.png') !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=' text-']), :not(:has([class^='text-'])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Sea of Stars Glow Effects */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: var(--glow-cyan);
+  }
+  50% {
+    box-shadow: var(--glow-intense);
+  }
+}
+
+@keyframes glow-gold {
+  0%, 100% {
+    box-shadow: var(--glow-gold);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+  }
+}
+
+@keyframes glow-magenta {
+  0%, 100% {
+    box-shadow: var(--glow-magenta);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(255, 0, 110, 0.7);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Utility Classes */
+.glow-cyan {
+  box-shadow: var(--glow-cyan);
+}
+
+.glow-gold {
+  box-shadow: var(--glow-gold);
+}
+
+.glow-magenta {
+  box-shadow: var(--glow-magenta);
+}
+
+.glow-intense {
+  box-shadow: var(--glow-intense);
+}
+
+.glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+.glow-gold-pulse {
+  animation: glow-gold 2s ease-in-out infinite;
+}
+
+.glow-magenta-pulse {
+  animation: glow-magenta 2s ease-in-out infinite;
+}
+
+.sea-card {
+  background-color: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--glow-cyan);
+  transition: all 0.3s ease;
+}
+
+.sea-card:hover {
+  box-shadow: var(--glow-intense);
+  transform: translateY(-2px);
+}
+
+.sea-button {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border: none;
+  border-radius: calc(var(--radius) - 0.2rem);
+  padding: 0.5rem 1rem;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: var(--glow-gold);
+}
+
+.sea-button:hover {
+  box-shadow: var(--glow-intense);
+  transform: scale(1.05);
+}
+
+.sea-button:active {
+  transform: scale(0.98);
+}
+
+.sea-input {
+  background-color: var(--input-background);
+  border: 2px solid var(--border);
+  border-radius: calc(var(--radius) - 0.2rem);
+  padding: 0.5rem 0.75rem;
+  color: var(--foreground);
+  transition: all 0.3s ease;
+}
+
+.sea-input:focus {
+  border-color: var(--secondary);
+  box-shadow: var(--glow-cyan);
+  outline: none;
+}
+
+.cosmic-gradient {
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #2a2a5e 100%);
+}
+
+.cosmic-text-gradient {
+  background: linear-gradient(135deg, #00d4ff 0%, #ffd700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.fade-in {
+  animation: fade-in 0.3s ease;
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Force background to display - override all Tailwind resets */
+.sea-bg {
+  background-image: url('/bg-superhero.png') !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+  background-position: center bottom !important;
+  background-repeat: no-repeat !important;
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Override all gray text colors for better readability */
+.text-gray-50, .text-gray-100, .text-gray-200, .text-gray-300, .text-gray-400, .text-gray-500, .text-gray-600, .text-gray-700, .text-gray-800, .text-gray-900 {
+  @apply !text-foreground;
+}
+
+.text-black {
+  @apply !text-foreground;
+}
+
+.bg-gray-50, .bg-gray-100, .bg-gray-200, .bg-gray-300 {
+  @apply !bg-card;
+}
+
+/* Placeholder text override */
+::placeholder {
+  @apply !text-muted-foreground;
+}
+
+/* Opacity utilities for transparent backgrounds */
+.bg-primary\\/5 {
+  background-color: rgba(255, 215, 0, 0.05);
+}
+
+.bg-primary\\/10 {
+  background-color: rgba(255, 215, 0, 0.5);
+}
+
+.bg-secondary\\/5 {
+  background-color: rgba(0, 212, 255, 0.05);
+}
+
+.bg-secondary\\/10 {
+  background-color: rgba(0, 212, 255, 0.1);
+}
+
+.bg-secondary\\/15 {
+  background-color: rgba(0, 212, 255, 0.15);
+}
+
+.bg-accent\\/5 {
+  background-color: rgba(107, 154, 255, 0.05);
+}
+
+.bg-accent\\/10 {
+  background-color: rgba(107, 154, 255, 0.1);
+}
+
+.bg-accent\\/15 {
+  background-color: rgba(107, 154, 255, 0.15);
+}
+
+.bg-accent\\/20 {
+  background-color: rgba(107, 154, 255, 0.2);
+}
+
+.bg-destructive\\/20 {
+  background-color: rgba(255, 0, 110, 0.2);
+}
+
+.bg-primary\\/20 {
+  background-color: rgba(255, 215, 0, 0.2);
+}
+
+.bg-primary\\/30 {
+  background-color: rgba(255, 215, 0, 0.3);
+}
+
+.bg-secondary\\/20 {
+  background-color: rgba(0, 212, 255, 0.2);
+}
+
+.bg-secondary\\/30 {
+  background-color: rgba(0, 212, 255, 0.3);
+}
+
+.bg-secondary\\/50 {
+  background-color: rgba(0, 212, 255, 0.5);
+}
+
+.bg-accent\\/30 {
+  background-color: rgba(107, 154, 255, 0.3);
+}
+
+.bg-accent\\/50 {
+  background-color: rgba(107, 154, 255, 0.5);
+}
+
+.bg-card\\/50 {
+  background-color: rgba(42, 42, 94, 0.5);
+}
+
+/* Enhanced text visibility with shadows for forest background */
+.page-title {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 20px rgba(0, 212, 255, 0.5);
+  color: #ffffff !important;
+}
+
+.page-subtitle {
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9), 0 0 15px rgba(0, 212, 255, 0.4);
+  color: #ffffff !important;
+  opacity: 0.95;
+}
